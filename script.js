@@ -541,27 +541,36 @@ function filterUsefulLinks() {
 }
 
 
-// Opens NRA portal services and reloads them once, because an expired NRA session redirects to the portal home page
-const NRA_SERVICE_LINK_SELECTOR = 'a[href^="https://portal.nra.bg/details/"]';
+// The NRA portal logs out any new tab that lacks its per-tab session marker, so all NRA links share one named tab.
+// A newly created tab is loaded once more, because a stale NRA login cookie sends the first load to the portal home page.
+const NRA_LINK_SELECTOR = 'a[href^="https://portal.nra.bg/"]';
+const NRA_WINDOW_NAME = 'nra-portal';
 const NRA_RELOAD_DELAY_MS = 3500;
+let nraWindow = null;
 
 document.addEventListener('click', function(e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
         return;
     }
-    const link = e.target.closest(NRA_SERVICE_LINK_SELECTOR);
+    const link = e.target.closest(NRA_LINK_SELECTOR);
     if (!link) {
         return;
     }
-    const serviceWindow = window.open(link.href, '_blank');
-    if (!serviceWindow) {
+    const isNewWindow = !nraWindow || nraWindow.closed;
+    const openedWindow = window.open(link.href, NRA_WINDOW_NAME);
+    if (!openedWindow) {
         return;
     }
     e.preventDefault();
+    nraWindow = openedWindow;
+    openedWindow.focus();
+    if (!isNewWindow) {
+        return;
+    }
     setTimeout(function() {
         try {
-            if (!serviceWindow.closed) {
-                serviceWindow.location.href = link.href;
+            if (!openedWindow.closed) {
+                openedWindow.location.href = link.href;
             }
         } catch (error) {
             console.warn('NRA reload failed', error);
