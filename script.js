@@ -224,213 +224,6 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// Рекламна лента слайдър функционалност
-let currentSlide = 0;
-let slideInterval;
-const slides = [
-    {
-        title: "🏛️ НАПИ - Национална агенция за приходите",
-        subtitle: "Електронни услуги за данъчни декларации и отчети",
-        features: [],
-        ctaText: "Влезте в НАПИ",
-        ctaLink: "https://nap.bg"
-    },
-    {
-        title: "🤖 НСИ Асистент",
-        subtitle: "AI помощник за счетоводни задачи и консултации",
-        features: [],
-        ctaText: "Изпробвайте",
-        ctaLink: "https://nsiassistant.bg"
-    },    
-    {
-        title: "🏛️ Единен портал",
-        subtitle: "Всички държавни услуги",
-        features: [],
-        ctaText: "Разгледайте",
-        ctaLink: "index.html"
-    },
-    {
-        title: "🏦 Банкови услуги",
-        subtitle: "Електронно банкиране",
-        features: [],
-        ctaText: "Вижте банките",
-        ctaLink: "banks.html"
-    },
-    {
-        title: "⚖️ Правни услуги",
-        subtitle: "Съдебна система и консултации",
-        features: [],
-        ctaText: "Правни услуги",
-        ctaLink: "legal.html"
-    },
-    {
-        title: "🧮 Счетоводни инструменти",
-        subtitle: "Калкулатори и помощници",
-        features: [],
-        ctaText: "Инструменти",
-        ctaLink: "tools.html"
-    }
-];
-
-// Функции за рекламната лента
-
-// Създаване на слайд
-function createSlide(slideData, index) {
-    // Определяне на икона според продукта
-    let icon = '📢';
-    if (slideData.title.includes('НАПИ')) {
-        icon = '🏛️';
-    } else if (slideData.title.includes('НСИ Асистент')) {
-        icon = '🤖';
-    } else if (slideData.title.includes('Календар')) {
-        icon = '📅';
-    } else if (slideData.title.includes('Единен портал')) {
-        icon = '🏛️';
-    } else if (slideData.title.includes('Банкови')) {
-        icon = '🏦';
-    } else if (slideData.title.includes('Правни')) {
-        icon = '⚖️';
-    } else if (slideData.title.includes('Счетоводни')) {
-        icon = '🧮';
-    }
-    
-    return `
-        <div class="ad-banner-slide ${index === 0 ? 'slide-in' : ''}" data-slide="${index}">
-            <div class="ad-banner-content">
-                <div class="ad-banner-left">
-                    <h3 class="ad-banner-title">${slideData.title}</h3>
-                    <p class="ad-banner-subtitle">${slideData.subtitle}</p>
-                </div>
-                <div class="ad-banner-right">
-                    <div class="ad-logo">${icon}</div>
-                    <a href="${slideData.ctaLink}" class="ad-cta-button" target="${slideData.ctaLink.startsWith('http') ? '_blank' : '_self'}">
-                        ${slideData.ctaText}
-                    </a>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-// Обновяване на слайдъра
-function updateSlider() {
-    const adBanner = document.querySelector('.ad-banner');
-    if (!adBanner) return;
-    
-    // Премахваме старите слайдове
-    const existingSlides = adBanner.querySelectorAll('.ad-banner-slide');
-    existingSlides.forEach(slide => slide.remove());
-    
-    // Добавяме новите слайдове
-    slides.forEach((slideData, index) => {
-        const slideElement = document.createElement('div');
-        slideElement.innerHTML = createSlide(slideData, index);
-        adBanner.appendChild(slideElement.firstElementChild);
-    });
-    
-    updateSliderControls();
-}
-
-// Обновяване на контролите
-function updateSliderControls() {
-    const dotsContainer = document.querySelector('.ad-slider-dots');
-    if (!dotsContainer) return;
-    
-    dotsContainer.innerHTML = '';
-    slides.forEach((_, index) => {
-        const dot = document.createElement('div');
-        dot.className = `ad-slider-dot ${index === currentSlide ? 'active' : ''}`;
-        dot.addEventListener('click', () => goToSlide(index));
-        dotsContainer.appendChild(dot);
-    });
-    
-    // Обновяваме бутоните
-    const prevBtn = document.querySelector('.ad-slider-prev');
-    const nextBtn = document.querySelector('.ad-slider-next');
-    
-    if (prevBtn) prevBtn.disabled = currentSlide === 0;
-    if (nextBtn) nextBtn.disabled = currentSlide === slides.length - 1;
-}
-
-// Отиване на конкретен слайд
-function goToSlide(index) {
-    if (index < 0 || index >= slides.length) return;
-    
-    const slides = document.querySelectorAll('.ad-banner-slide');
-    if (slides.length === 0) return;
-    
-    // Анимация на излизане
-    slides[currentSlide].classList.add('slide-out');
-    
-    setTimeout(() => {
-        // Премахваме активния клас от всички слайдове
-        slides.forEach(slide => {
-            slide.classList.remove('slide-in', 'slide-out');
-        });
-        
-        currentSlide = index;
-        
-        // Показваме новия слайд
-        slides[currentSlide].classList.add('slide-in');
-        updateSliderControls();
-    }, 250);
-}
-
-// Следващ слайд
-function nextSlide() {
-    const nextIndex = (currentSlide + 1) % slides.length;
-    goToSlide(nextIndex);
-}
-
-// Предишен слайд
-function prevSlide() {
-    const prevIndex = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
-    goToSlide(prevIndex);
-}
-
-// Стартиране на автоматичното превключване
-function startSlider() {
-    clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 3000); // 3 секунди за по-бързо реминаване
-}
-
-// Спиране на автоматичното превключване
-function stopSlider() {
-    clearInterval(slideInterval);
-}
-
-// Инициализация на рекламната лента
-function initAdBanner() {
-    checkAdBannerStatus();
-    
-    // Създаваме контролите
-    const adBanner = document.querySelector('.ad-banner');
-    if (adBanner) {
-        // Добавяме контроли
-        const controlsHTML = `
-            <div class="ad-slider-controls">
-                <button class="ad-slider-btn ad-slider-prev" onclick="prevSlide()">‹</button>
-                <button class="ad-slider-btn ad-slider-next" onclick="nextSlide()">›</button>
-                <div class="ad-slider-dots"></div>
-            </div>
-        `;
-        adBanner.insertAdjacentHTML('afterbegin', controlsHTML);
-        
-        // Обновяваме слайдъра
-        updateSlider();
-        
-        // Добавяме event listener за затваряне
-        const closeButton = document.querySelector('.ad-banner-close');
-        if (closeButton) {
-            closeButton.addEventListener('click', closeAdBanner);
-        }
-        
-        // Добавяме hover ефекти за спиране на автоматичното превключване
-        adBanner.addEventListener('mouseenter', stopSlider);
-        adBanner.addEventListener('mouseleave', startSlider);
-    }
-}
-
 // Функция за търсене в министерствата
 function filterMinistries() {
     const searchInput = event.target;
@@ -576,4 +369,33 @@ document.addEventListener('click', function(e) {
             console.warn('NRA reload failed', error);
         }
     }, NRA_RELOAD_DELAY_MS);
+});
+
+// Marks declarations that NAPI can submit automatically.
+const NAPI_SUPPORTED_SERVICES = [
+    'vat-report',
+    'dec1-and-6',
+    'info-income-dif-73',
+    'info-income-dif-73-6',
+    'odit-317',
+    'etz-62',
+    'etz-123',
+    'goods-high-fiscal-risk'
+];
+const NRA_SERVICE_URL_PREFIX = 'https://portal.nra.bg/details/';
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.declaration-item').forEach(function(item) {
+        const href = item.getAttribute('href') || '';
+        const service = href.startsWith(NRA_SERVICE_URL_PREFIX) ? href.substring(NRA_SERVICE_URL_PREFIX.length) : '';
+        if (!NAPI_SUPPORTED_SERVICES.includes(service)) {
+            return;
+        }
+        const tag = document.createElement('span');
+        tag.className = 'napi-tag';
+        tag.textContent = '⚡ НАПИ';
+        tag.title = 'Може да се подаде автоматично с НАПИ';
+        const textContainer = item.querySelector('.legal-text');
+        (textContainer ? textContainer.parentElement : item).appendChild(tag);
+    });
 });

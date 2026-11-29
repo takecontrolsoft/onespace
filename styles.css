@@ -772,264 +772,6 @@ nav {
     align-items: center;
 }
 
-/* Advertising Banner - Thin, non-intrusive */
-/* Floating Action Buttons */
-.floating-buttons {
-    position: fixed;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-    z-index: 9999;
-}
-
-.floating-btn {
-    position: relative;
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 50px;
-    text-decoration: none;
-    color: white;
-    font-weight: 600;
-    font-size: 14px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: visible;
-    white-space: nowrap;
-    max-width: 220px;
-}
-
-.floating-btn.napi {
-    background: linear-gradient(135deg, #93c54b 0%, #7db343 100%);
-}
-
-.floating-btn.nsi {
-    background: linear-gradient(135deg, #042a1d 0%, #031a12 100%);
-}
-
-.floating-btn .fab-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.3s ease;
-}
-
-.floating-btn .fab-icon img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
-
-.floating-btn .fab-text {
-    opacity: 1;
-    transform: translateX(0);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Collapsed state - just icons */
-.floating-btn.collapsed {
-    padding: 12px;
-    max-width: 56px;
-    border-radius: 50%;
-}
-
-.floating-btn.collapsed .fab-text {
-    opacity: 0;
-    width: 0;
-    transform: translateX(20px);
-}
-
-/* Hover - expand to original width */
-.floating-btn:hover {
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
-    max-width: 220px !important;
-    width: auto !important;
-    padding: 12px 16px !important;
-    border-radius: 50px !important;
-    animation: none !important;
-}
-
-.floating-btn:hover .fab-text {
-    opacity: 1 !important;
-    width: auto !important;
-    animation: none !important;
-}
-
-
-.floating-btn.napi:hover {
-    background: linear-gradient(135deg, #a4d65c 0%, #93c54b 100%);
-}
-
-.floating-btn.nsi:hover {
-    background: linear-gradient(135deg, #053d2a 0%, #042a1d 100%);
-}
-
-/* Modern Tooltips - Glassmorphism */
-.floating-btn::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    right: calc(100% + 15px);
-    top: 50%;
-    transform: translateY(-50%) translateX(10px);
-    padding: 14px 18px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 100%);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    color: #1a1a2e;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 14px;
-    border: 1.5px solid rgba(0, 110, 125, 0.3);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-    box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.12),
-        0 4px 15px rgba(0, 110, 125, 0.08);
-    width: 280px;
-    white-space: normal;
-    text-align: left;
-    line-height: 1.5;
-    letter-spacing: 0.2px;
-    z-index: 10000;
-}
-
-.floating-btn::after {
-    content: '';
-    position: absolute;
-    right: calc(100% + 5px);
-    top: 50%;
-    transform: translateY(-50%) translateX(10px);
-    width: 12px;
-    height: 12px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
-    border-radius: 2px;
-    rotate: 45deg;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.05);
-    z-index: 9999;
-}
-
-.floating-btn:hover::before {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0);
-}
-
-.floating-btn:hover::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0) rotate(45deg);
-}
-
-/* Animation keyframes */
-@keyframes slideInRight {
-    0% {
-        opacity: 0;
-        transform: translateX(100px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes collapseBtn {
-    0% {
-        width: 160px;
-        max-width: 160px;
-        padding: 12px 16px;
-    }
-    100% {
-        width: 56px;
-        max-width: 56px;
-        padding: 12px;
-    }
-}
-
-@keyframes hideText {
-    0% {
-        opacity: 1;
-        width: auto;
-    }
-    100% {
-        opacity: 0;
-        width: 0;
-    }
-}
-
-.floating-btn {
-    animation: slideInRight 0.5s ease-out forwards;
-}
-
-.floating-btn:nth-child(1) {
-    animation-delay: 0.1s;
-}
-
-.floating-btn:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-/* Auto-collapse after initial animation */
-.floating-btn.auto-collapse {
-    animation: slideInRight 0.5s ease-out forwards, collapseBtn 0.4s ease-out 3s forwards;
-}
-
-.floating-btn.auto-collapse .fab-text {
-    animation: hideText 0.4s ease-out 3s forwards;
-}
-
-/* Mobile responsive */
-@media (max-width: 480px) {
-    .floating-buttons {
-        right: 15px;
-        bottom: 15px;
-        gap: 10px;
-    }
-
-    .floating-btn {
-        padding: 10px;
-        max-width: 48px;
-        border-radius: 50%;
-    }
-
-    .floating-btn .fab-icon {
-        width: 28px;
-        height: 28px;
-    }
-
-    .floating-btn .fab-icon img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .floating-btn .fab-text {
-        display: none;
-    }
-
-    .floating-btn:hover {
-        transform: scale(1.1);
-        max-width: 48px;
-        padding: 10px;
-        border-radius: 50%;
-    }
-}
-
-
 /* Hero section for homepage */
 .hero-section {
     background: #006e7d 100%;
@@ -2069,8 +1811,13 @@ nav {
 /* Banking Cards Section */
 .banking-cards-section {
     background: #f8f9fa;
-    padding: 50px 0;
-    margin: 30px 0;
+    padding: 30px 0;
+    margin: 0;
+}
+
+.banking-cards-section .more-button-container,
+.useful-links-section .more-button-container {
+    margin-bottom: 0;
 }
 
 /* Banking section title styling moved to main section-title class */
@@ -2350,7 +2097,7 @@ nav {
 
 /* Main Useful Links Section */
 .useful-links-section {
-    padding: 40px 0;
+    padding: 30px 0;
     background: #f8f9fa;
 }
 
@@ -2642,12 +2389,160 @@ nav {
 }
 
 
-.nra-session-hint {
-    margin: 0 0 12px;
-    padding: 8px 12px;
-    font-size: 0.85rem;
-    color: #004d5a;
-    background: #f0f9fa;
-    border: 1px solid #d0e8eb;
+
+/* Product promo strips */
+.promo-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promo-strip:hover,
+.promo-strip:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.promo-strip--napi {
+    background: linear-gradient(135deg, #7db343 0%, #4f7f22 100%);
+}
+
+.promo-strip--nsi {
+    background: linear-gradient(135deg, #0b5a3d 0%, #042a1d 100%);
+}
+
+.promo-strip-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 6px;
+    background: #fff;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.promo-strip-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.promo-strip-text strong {
+    font-size: 1.05rem;
+}
+
+.promo-strip-text span {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.promo-strip-cta {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    line-height: 20px;
     border-radius: 8px;
+    background: rgba(0, 77, 90, 0.9);
+    border: 2px solid transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promo-strip:hover .promo-strip-cta,
+.promo-strip:focus-visible .promo-strip-cta {
+    background: #004d5a;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.promo-strip-container {
+    margin-top: 20px;
+}
+
+.napi-tag {
+    display: inline-block;
+    margin: 3px 0 0 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eaf4dd;
+    color: #4f7f22;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .promo-strip {
+        flex-wrap: wrap;
+    }
+
+    .promo-strip-cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-strip,
+    .promo-strip-cta {
+        transition: none;
+    }
+
+    .promo-strip:hover,
+    .promo-strip:focus-visible {
+        transform: none;
+    }
+}
+
+/* Small portal button next to a page search */
+.header-with-search {
+    align-items: center;
+    gap: 10px;
+}
+
+.portal-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border: 2px solid #004d5a;
+    border-radius: 8px;
+    background: #004d5a;
+    color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.portal-button:hover,
+.portal-button:focus-visible {
+    background: #00333c;
+    border-color: #00333c;
+    color: #fff;
+}
+
+.portal-button-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-button {
+        transition: none;
+    }
 }

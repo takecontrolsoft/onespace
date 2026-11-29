@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onespace-portal-v6';
+const CACHE_NAME = 'onespace-portal-v18';
 const urlsToCache = [
   '/',
   '/index.html',
