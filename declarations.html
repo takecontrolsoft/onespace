@@ -71,7 +71,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="styles.css?v=nra-hint">
+    <link rel="stylesheet" href="styles.css?v=home-spacing">
     <style>
         .declaration-group .legal-links { gap: 2px; }
         .declaration-group .legal-link {
@@ -142,25 +142,15 @@
             <a href="index.html" class="back-link">←</a>
             <h2 class="section-title" style="text-align: left;">Декларации НАП</h2>
             <div class="header-with-search">
+                <a href="https://portal.nra.bg/" target="nra-portal" class="portal-button">
+                    <img src="images/nra-logo.png" alt="" class="portal-button-logo">
+                    <span>Портал на НАП</span>
+                </a>
                 <div class="search-box">
                     <input type="text" placeholder="Търсене в декларации..." onkeyup="filterDeclarations(this.value)">
                 </div>
             </div>
         </div>
-
-        <a href="https://portal.nra.bg/" target="nra-portal" class="bnb-banner" style="background: linear-gradient(135deg, #006e7d 0%, #004d5a 100%);">
-            <div class="bnb-banner-content">
-                <img src="images/nra-logo.png" alt="НАП" class="bnb-banner-logo" style="background: white; border-radius: 8px; padding: 5px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-                <span style="display: none; font-size: 24px;">🏛️</span>
-                <div class="bnb-banner-text">
-                    <strong>Портал на НАП</strong>
-                    <span>Електронни услуги на Национална агенция за приходите</span>
-                </div>
-                <span class="bnb-banner-arrow">→</span>
-            </div>
-        </a>
-
-        <p class="nra-session-hint" role="note">Декларациите се отварят в един общ таб на НАП, за да не губите входа си. Ако порталът ви покаже началната си страница, кликнете връзката още веднъж.</p>
 
         <div class="legal-section declaration-group" style="background:#f0f9fa;border:1px solid #d0e8eb;">
             <h2>Ежемесечни декларации</h2>
@@ -175,6 +165,15 @@
                 <a href="https://portal.nra.bg/details/fuel-receivers" target="nra-portal" class="legal-link declaration-item"><div style="flex:1;"><span class="legal-text">Данни за течни горива чл.118</span></div></a>
             </div>
         </div>
+
+        <a href="https://napi.bg/?utm_source=onespace&amp;utm_medium=referral&amp;utm_campaign=declarations" target="_blank" rel="noopener" class="promo-strip promo-strip--napi">
+            <img src="https://napi.bg/favicon.png" alt="" class="promo-strip-logo">
+            <span class="promo-strip-text">
+                <strong>Автоматично подаване на декларации към НАП</strong>
+                <span>НАПИ валидира, подава и проверява декларациите, отбелязани с ⚡ НАПИ, без ръчно попълване в портала.</span>
+            </span>
+            <span class="promo-strip-cta">Пробвайте безплатно →</span>
+        </a>
 
         <div class="legal-section declaration-group">
             <h2>ДДС декларации</h2>
@@ -492,22 +491,7 @@
     </div>
 </footer>
 
-<div class="floating-buttons">
-    <a href="https://napi.bg" target="_blank" class="floating-btn napi auto-collapse" data-tooltip="Автоматизирано подаване на декларации към НАП">
-        <div class="fab-icon">
-            <img src="https://napi.bg/favicon.png" alt="НАПИ" onerror="this.parentElement.innerHTML='🏛️'">
-        </div>
-        <span class="fab-text">НАПИ</span>
-    </a>
-    <a href="https://nsiassistant.bg" target="_blank" class="floating-btn nsi auto-collapse" data-tooltip="Помощник за годишни отчети към НСИ">
-        <div class="fab-icon">
-            <img src="https://nsiassistant.bg/favicon.png" alt="НСИ Асистент" onerror="this.parentElement.innerHTML='📊'">
-        </div>
-        <span class="fab-text">НСИ Асистент</span>
-    </a>
-</div>
-
-<script src="script.js?v=nra-single-tab"></script>
+<script src="script.js?v=promo-strips"></script>
 <script>
 function filterDeclarations(value) {
     const query = value.toLowerCase().trim();
