@@ -2641,3 +2641,13 @@ nav {
     }
 }
 
+
+.nra-session-hint {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: #004d5a;
+    background: #f0f9fa;
+    border: 1px solid #d0e8eb;
+    border-radius: 8px;
+}

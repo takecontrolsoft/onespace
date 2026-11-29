@@ -540,3 +540,31 @@ function filterUsefulLinks() {
     }
 }
 
+
+// Opens NRA portal services and reloads them once, because an expired NRA session redirects to the portal home page
+const NRA_SERVICE_LINK_SELECTOR = 'a[href^="https://portal.nra.bg/details/"]';
+const NRA_RELOAD_DELAY_MS = 3500;
+
+document.addEventListener('click', function(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        return;
+    }
+    const link = e.target.closest(NRA_SERVICE_LINK_SELECTOR);
+    if (!link) {
+        return;
+    }
+    const serviceWindow = window.open(link.href, '_blank');
+    if (!serviceWindow) {
+        return;
+    }
+    e.preventDefault();
+    setTimeout(function() {
+        try {
+            if (!serviceWindow.closed) {
+                serviceWindow.location.href = link.href;
+            }
+        } catch (error) {
+            console.warn('NRA reload failed', error);
+        }
+    }, NRA_RELOAD_DELAY_MS);
+});
